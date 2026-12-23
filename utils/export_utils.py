@@ -249,10 +249,10 @@ def export_ply(
         means    = means[sel]
         f_dc     = f_dc[sel] if f_dc is not None else None
         f_rest   = f_rest[sel] if f_rest is not None else None
-        opacity  = opacity[sel] if opacity is not None and opacity.size == means.shape[0] else opacity
+        opacity  = opacity[sel] if opacity is not None and opacity.size == N_flat else opacity
         scales   = scales[sel] if scales is not None else None
         rotations= rotations[sel] if rotations is not None else None
-        binding  = binding[sel] if binding is not None and binding.size == means.shape[0] else binding
+        binding  = binding[sel] if binding is not None and binding.size == N_flat else binding
         N_flat   = means.shape[0]
 
     # --- Save full SH PLY ---
