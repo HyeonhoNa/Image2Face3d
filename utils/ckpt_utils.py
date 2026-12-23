@@ -30,7 +30,9 @@ def save_checkpoint(
     arc2face, liveportrait, appearance, xattn, decoder, id_mapper, optimizer=None,
     best_metric=None, fname=None,
 ):
-    ckpt_dir = os.path.join(save_dir, "ckpts", fname)
+    ckpt_dir = os.path.join(save_dir, "ckpts")
+    if fname is not None:
+        ckpt_dir = os.path.join(ckpt_dir, fname)
     os.makedirs(ckpt_dir, exist_ok=True)
     ckpt = {
         "epoch": epoch,
@@ -79,7 +81,9 @@ def save_checkpoint2(
     arc2face, appearance, decoder, optimizer=None,
     best_metric=None, fname=None,
 ):
-    ckpt_dir = os.path.join(save_dir, "ckpts", fname)
+    ckpt_dir = os.path.join(save_dir, "ckpts")
+    if fname is not None:
+        ckpt_dir = os.path.join(ckpt_dir, fname)
     os.makedirs(ckpt_dir, exist_ok=True)
     ckpt = {
         "epoch": epoch,
